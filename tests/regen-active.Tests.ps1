@@ -135,5 +135,13 @@ Add-Note $root '_workspace/r6.md' (NoteB "title: R6`nstatus: in-progress`nupdate
 $r = Invoke-Gen $root
 Assert 'list marker stripped from row'      ($r.Active -match "— Bulleted status line\.")
 
+# Validation status vocabulary: new keywords and legacy verification aliases share one section.
+$root = New-Root
+Add-Note $root 'a.md' (Note "title: Val new`nstatus: pending-validation`nupdated: 2026-08-01")
+Add-Note $root 'b.md' (Note "title: Val legacy`nstatus: pending-verification`nupdated: 2026-08-01")
+$r = Invoke-Gen $root
+Assert 'pending-validation routes to validation section' ($r.Active -match '# Resolved — pending validation' -and $r.Active -match 'Val new')
+Assert 'legacy pending-verification still routes there'  ($r.Active -match 'Val legacy' -and $r.Active -notmatch 'pending verification')
+
 if ($fails -gt 0) { Write-Host "`n$fails failure(s)"; exit 1 }
 Write-Host "`nAll assertions passed"; exit 0

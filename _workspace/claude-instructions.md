@@ -62,7 +62,7 @@ below it — prose further down may have been overtaken and is not authoritative
   - `done` / `archived` / `complete` / `completed` → dropped (terminal).
   - `in-review` / `review` / `pr` → **In Review — PR** (code review).
   - `blocked` / `waiting` → **Blocked** (stalled on an external gate).
-  - `verifying` / `merged-pending-verification` / `pending-verification` → **Resolved — pending verification** (QA).
+  - `validating` / `merged-pending-validation` / `pending-validation` (legacy `verifying` / `merged-pending-verification` / `pending-verification` still accepted) → **Resolved — pending validation** (QA).
   - `watching` / `watch` → **Watching** (complete; possible follow-up).
   - `hiatus` / `paused` / `shelved` → **On Hiatus** (paused, incomplete).
   - `future` / `planned` → **Future** (considered, not started).

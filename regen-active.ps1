@@ -120,7 +120,7 @@ $sections = @(
   @{ Heading = '# Active work';                     Keywords = $null }
   @{ Heading = '# In Review — PR';                  Keywords = @('in-review','review','pr') }
   @{ Heading = '# Blocked';                         Keywords = @('blocked','waiting') }
-  @{ Heading = '# Resolved — pending verification'; Keywords = @('verifying','merged-pending-verification','pending-verification') }
+  @{ Heading = '# Resolved — pending validation';   Keywords = @('validating','merged-pending-validation','pending-validation','verifying','merged-pending-verification','pending-verification') }
   @{ Heading = '# Watching';                        Keywords = @('watching','watch') }
   @{ Heading = '# On Hiatus';                       Keywords = @('hiatus','paused','shelved') }
   @{ Heading = '# Future';                          Keywords = @('future','planned') }

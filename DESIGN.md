@@ -75,14 +75,14 @@ so importing it too would only add redundant context cost.
 ### A multi-stage lifecycle, not just active/done
 `status:` routes a note to one of an ordered set of sections in `ACTIVE.md`, rendered
 most-active-first: **Active work** (catch-all) → **In Review — PR** (code review) →
-**Blocked** (external gate) → **Resolved — pending verification** (QA) → **Watching**
+**Blocked** (external gate) → **Resolved — pending validation** (QA) → **Watching**
 (complete, possible follow-up) → **On Hiatus** (paused, incomplete) → **Future** (not
 started). Terminal statuses (`done`/etc.) still drop from both indexes. The stages are
 independent keyword-sets in one ordered `$sections` list in `regen-active.ps1`; adding or
 reordering a section is a one-line edit. The load-bearing distinctions: **Blocked** (can't
 proceed) vs **On Hiatus** (chose to pause); **Watching** (work done, watching for more) vs
 **On Hiatus** (work unfinished); and the two review gates — **In Review — PR** (code) before
-**Resolved — pending verification** (QA). Merged-but-unverified work stays parked in Resolved
+**Resolved — pending validation** (QA). Merged-but-unvalidated work stays parked in Resolved
 (neither active nor safe to delete) until sign-off; only non-empty sections render, so unused
 stages add no noise.
 
