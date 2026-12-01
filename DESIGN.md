@@ -55,6 +55,10 @@ until the first regen, which is harmless — `@ACTIVE.md` silently no-ops when a
 generated-file corollary of "generate the index; don't hand-maintain it": a derived artifact
 belongs to the build, not to version control.
 
+A project that publishes its notes (e.g. to a wiki) can opt back in per-project with an additive
+`_workspace/.gitignore` of `!` negations; see the README section "Optional: track the generated
+indexes". The template default stays ignored.
+
 ### Why not Obsidian tags
 Considered and rejected. A tag's main value is auto-aggregating members without a hand-kept
 index — which the generator already provides. Plain markdown links work in VSCode and Obsidian

@@ -282,6 +282,34 @@ your notes subdirectory (`notes/_workspace/…`, not `_workspace/…`), and read
 the template's history into the solution and landing future `subtree pull` conflicts in the
 solution's own log. For a personal project that noise outweighs a two-file copy.
 
+## Optional: track the generated indexes (e.g. to publish as a wiki)
+
+By default `ACTIVE.md`, `FEATURES.md` and `KNOWLEDGE.md` are `.gitignore`d (see
+[DESIGN.md](DESIGN.md)). A project whose notes repo feeds a wiki (e.g. gollum)
+wants them committed as entry points. Opt in **in that project only** — don't edit the
+template's `.gitignore`, which is copied verbatim and would conflict on later pulls. Add a
+file beside the indexes:
+
+```
+# _workspace/.gitignore   (<solution>/notes/_workspace/.gitignore in the in-solution layout)
+!ACTIVE.md
+!FEATURES.md
+!KNOWLEDGE.md
+```
+
+A deeper `.gitignore` overrides its parent, so the three files become trackable with no edit
+to the shared one. Template updates can't conflict: the template ships none of the three.
+Their links are relative markdown (`[leaf](../rel)`), so they resolve in a wiki rendering the
+repo tree.
+
+Costs to know before opting in:
+- The Stop hook regenerates them every session, so they churn in `git status`. Commit them
+  deliberately (at publish time) rather than with every change.
+- Two branches or machines that both regenerate will conflict on them. Resolve by rerunning
+  `regen-active.ps1` and taking its output; a `merge=ours` rule per index file in `.gitattributes`
+  are a blunt alternative.
+- A gollum wiki's landing page is `Home.md`; the generator doesn't produce one.
+
 ## Directory layout
 
 ```
