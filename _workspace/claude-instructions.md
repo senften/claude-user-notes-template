@@ -11,7 +11,7 @@ keep the source honest by setting frontmatter on each note.
     title: Short effort name
     status: in-progress        # any non-terminal value shows in ACTIVE.md
     areas: [optional-area]     # informational; shown in the indexes
-    updated: YYYY-MM-DD
+    updated: "YYYY-MM-DD"      # quoted: an unquoted date is a YAML Date, which safe loaders reject
     feature: some-feature-slug # optional; groups this note in FEATURES.md
     durable: true              # optional; evergreen doc, never pruned -> KNOWLEDGE.md
     topic: some-topic-slug     # optional; groups this note in KNOWLEDGE.md
@@ -20,7 +20,9 @@ keep the source honest by setting frontmatter on each note.
 Quote any scalar value that contains a colon-space (`:` + ` `) or starts with a
 YAML-special character — wrap it in `"..."`. `regen-active.ps1` uses a tolerant
 line-based parser that doesn't care, but editors/tools with a real YAML parser (e.g.
-VS Code's frontmatter preview) do, and will fail with a "nested mappings" error.
+VS Code's frontmatter preview) do, and will fail with a "nested mappings" error. Quote
+`updated:` too: an unquoted date is a YAML `Date`, which safe loaders (e.g. Gollum's)
+refuse with "Tried to load unspecified class: Date".
 
 ## The `## Resume` section
 
