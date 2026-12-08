@@ -1,8 +1,7 @@
 # claude-user-notes-template
 
 A **template** for git-tracked personal working notes whose `ACTIVE.md` index is generated
-from note frontmatter and loaded into every Claude Code session. Clone it to seed a notes
-repo for a new project.
+from note frontmatter. Clone it to seed a notes repo for a new project.
 
 ## How it works
 
@@ -16,6 +15,13 @@ these indexes:
 
 **Never hand-edit the generated files.** See `_workspace/claude-instructions.md` for the
 frontmatter conventions and status/feature routing.
+
+**Mind the cost of importing `ACTIVE.md`.** None of the indexes are imported into sessions by
+default. An `@ACTIVE.md` import loads the whole file into every session and re-reads it on every
+turn, and it grows with each `future` or `watching` row (one instance reached ~20 KB, ~4.9k
+tokens). Usually you name the effort you want, so point Claude at its note instead. If you do want
+the board in context, add `@ACTIVE.md` to your `claude-instructions.local.md`, and keep the
+board lean (park or close old efforts).
 
 ### The generator
 
@@ -138,7 +144,7 @@ inside the solution's own repo](#alternative-notes-inside-the-solutions-own-repo
 **Project-specific conventions (optional overlay).** The base `claude-instructions.md` ends
 with an optional `@claude-instructions.local.md` import. Drop a
 `_workspace/claude-instructions.local.md` in your clone with anything specific to this project
-(paths, remotes, vocabulary) — it loads right before `ACTIVE.md`; omit it and the import is
+(paths, remotes, vocabulary); omit it and the import is
 silently skipped (a missing `@import` doesn't error). Keep it *additive*: never edit the
 generic file locally, so `git merge upstream/main` stays conflict-free.
 

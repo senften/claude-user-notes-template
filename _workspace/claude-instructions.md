@@ -51,9 +51,11 @@ directly under the note's title heading:
 - The heading must be exactly `## Resume`. The generator matches it literally; if it is
   missing or the section is empty the row renders as the doc link alone, with no text.
 
-**Resuming an effort.** When asked to resume a named effort, match the title in
-`ACTIVE.md`, open the linked note, and read `## Resume` FIRST. It supersedes anything
-below it — prose further down may have been overtaken and is not authoritative.
+**Resuming an effort.** `ACTIVE.md` is not imported into sessions, so do not read the
+whole file: it would sit in context for every later turn. When given a note path, open it.
+When given a title, search `ACTIVE.md` for that title to find the row and its link. Then
+read the note's `## Resume` FIRST. It supersedes anything below it — prose further down
+may have been overtaken and is not authoritative.
 
 ## Three axes
 
@@ -71,7 +73,7 @@ below it — prose further down may have been overtaken and is not authoritative
   Put `feature:` on every member note; a companion design/plan note may carry `feature:`
   alone (no `status:`) so it aids navigation without adding a row to `ACTIVE.md`. A terminal
   `status:` drops a note from BOTH indexes. `feature:` accepts a list (`feature: [a, b]`).
-  `FEATURES.md` is a human/editor aid — only `ACTIVE.md` is imported into sessions (below).
+  `FEATURES.md` is a human/editor aid, not imported into sessions.
 - **`durable: true` → `KNOWLEDGE.md`** (evergreen reference, grouped by `topic:`). A durable
   note appears in `KNOWLEDGE.md` **regardless of `status:`** — terminal status does NOT drop it.
   Use it for the "how this works and why" record (architecture, data flow, landmines) that must
@@ -93,5 +95,3 @@ below it — prose further down may have been overtaken and is not authoritative
 <!-- Optional per-project overlay, silently skipped when absent: put project-specific
      conventions (paths, remotes, vocabulary) in `claude-instructions.local.md`. -->
 @claude-instructions.local.md
-
-@ACTIVE.md

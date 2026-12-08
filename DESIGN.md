@@ -51,7 +51,7 @@ content, a `git pull upstream/main` into a mid-flow project conflicts on all thr
 (mid-flow means the project's `ACTIVE.md` is necessarily populated). Untracking loses nothing:
 the durable *content* lives in the individual `durable: true` note files (ordinary tracked
 source), and every index is reproducible by running the generator. A fresh clone has no index
-until the first regen, which is harmless — `@ACTIVE.md` silently no-ops when absent. This is the
+until the first regen, which is harmless — nothing imports it. This is the
 generated-file corollary of "generate the index; don't hand-maintain it": a derived artifact
 belongs to the build, not to version control.
 
@@ -94,7 +94,8 @@ stages add no noise.
 `ACTIVE.md`'s row text is the first line of the note's `## Resume` section, not a `resume:`
 frontmatter value. Three problems forced the move. A YAML scalar can only be *appended* to, so
 recaps grew into changelogs ("the old framing is RETIRED, do not reason from it") instead of
-current state — one reached 20 KB. `ACTIVE.md` is `@`-imported into every session, so the full
+current state — one reached 20 KB. `ACTIVE.md` was `@`-imported into every session (since
+removed, see "`ACTIVE.md` is not imported"), so the full
 recap of every *Watching / Hiatus / Future* effort was injected on every session, while the actual
 workflow ("let's resume &lt;title&gt;") needs exactly one. And the recap existed in two places —
 the field and the body — with only the field in the update habit, so bodies went stale and an
@@ -133,7 +134,7 @@ lists, two-axis routing, date sort) would drift; one source of truth avoids that
 `claude-instructions.md` is skeleton — a project must not edit it to add its own paths,
 remotes, or vocabulary, or every `merge upstream/main` conflicts. Instead the base file ends
 with an optional `@claude-instructions.local.md` import: a project drops that file in with its
-specifics and it loads right before `@ACTIVE.md`; a bare template instance omits it and the
+specifics and it is the last import; a bare template instance omits it and the
 import is silently skipped (verified: a missing `@import` doesn't error and later imports still
 load). Generic stays mergeable; local stays conflict-free.
 
@@ -142,6 +143,24 @@ either would keep the skeleton unforked, so mergeability doesn't decide it. Dura
 overlay is tracked in the notes repo (versioned, one copy, travels with the clone), while the stub
 is untracked, per-machine, and absent from every worktree and fresh clone. The stub carries
 *wiring* and stays one line; authored *content* goes in the overlay.
+
+### `ACTIVE.md` is not imported; the board is read on demand
+`ACTIVE.md` used to be imported into every session, so its whole text rode along on every turn
+although the workflow names one effort ("resume &lt;title&gt;") and needs only that note's
+`## Resume`. The 240-character cap bounds a row, not the board: every `future` or `watching`
+effort adds a row, and one instance reached ~20 KB (~4.9k tokens) re-read on every turn. So the
+import is gone. The generator is unchanged and the file is still the human's board; an agent is
+given the note path, or searches the file for the title. A project that wants the board in
+context adds `@ACTIVE.md` to its own `claude-instructions.local.md`.
+
+What the import was for, and what dropping it gives up: the original scaffold imported the board
+so Claude started every session oriented, knowing what is in flight and each effort's status and
+next step, and could answer "what's next?" or notice an adjacent effort with no prompt from the
+user. The Stop hook regenerating after every turn kept that loaded copy fresh. The design never
+recorded this reason, so it is inferred from the scaffold and the README's original tagline. Without
+the import that ambient awareness is lost: Claude sees an effort only when the user names it or the
+file is searched. The 2026-08-07 body-owned `## Resume` change had already shrunk each row, but a
+board that keeps every `future` and `watching` effort still grows without bound.
 
 ## Rejected alternatives (for the record)
 
